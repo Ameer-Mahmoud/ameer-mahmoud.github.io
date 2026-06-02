@@ -5,6 +5,14 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ameer Mahmoud — Flutter Developer</title>
+<meta name="description" content="Portfolio of Ameer Mahmoud, a Flutter Developer & UI/UX Designer specializing in high-performance mobile experiences and clean architecture."/>
+<meta property="og:title" content="Ameer Mahmoud — Flutter Developer"/>
+<meta property="og:description" content="Flutter Developer crafting high-performance mobile experiences with clean architecture and pixel-perfect design."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Ameer Mahmoud — Flutter Developer"/>
+<meta name="twitter:description" content="Portfolio of Ameer Mahmoud, Flutter Developer & UI/UX Designer."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -110,8 +118,19 @@ footer{text-align:center;padding:32px 48px;border-top:1px solid var(--border);fo
 .d1{transition-delay:0.05s;}.d2{transition-delay:0.1s;}.d3{transition-delay:0.15s;}
 .d4{transition-delay:0.2s;}.d5{transition-delay:0.25s;}.d6{transition-delay:0.3s;}
 
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;width:28px;height:20px;position:relative;z-index:1000;}
+.mobile-toggle span, .mobile-toggle::before, .mobile-toggle::after{content:'';position:absolute;left:0;width:100%;height:2px;background:var(--text);transition:all 0.3s ease;}
+.mobile-toggle::before{top:0;}.mobile-toggle span{top:9px;}.mobile-toggle::after{bottom:0;}
+.mobile-toggle.active span{opacity:0;}
+.mobile-toggle.active::before{transform:translateY(9px) rotate(45deg);}
+.mobile-toggle.active::after{transform:translateY(-9px) rotate(-45deg);}
+
 @media(max-width:768px){
-  nav{padding:16px 24px;}.nav-links{display:none;}
+  nav{padding:16px 24px;}
+  .mobile-toggle{display:block;}
+  .nav-links{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);justify-content:center;align-items:center;gap:40px;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.77,0,0.175,1);z-index:99;}
+  .nav-links.active{transform:translateX(0);}
+  .nav-links a{font-size:1.5rem;}
   .hero{padding:100px 24px 60px;}section{padding:60px 24px;}
   .stats{padding:32px 24px;gap:32px;}.contact-card{padding:40px 24px;}
   .hero h1{letter-spacing:-1.5px;}body{cursor:auto;}.cursor,.cursor-ring{display:none;}
@@ -120,12 +139,6 @@ footer{text-align:center;padding:32px 48px;border-top:1px solid var(--border);fo
 </head>
 <body>
 
-<!-- ═══════════════════ التعديل المطلوب (في بداية الـ Body) ═══════════════════ -->
-<div style="padding: 15px 48px;">
-  <h1 style="font-size: 28px; font-weight: 700; color: var(--text); margin: 0;">العب واكسب</h1>
-  <p style="font-size: 16px; color: var(--muted); margin: 5px 0 0 0;">تطبيق ألعاب ترفيهي لجمع النقاط والمنافسة</p>
-</div>
-<!-- ═══════════════════ نهاية التعديل ═══════════════════ -->
 
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
@@ -140,6 +153,7 @@ footer{text-align:center;padding:32px 48px;border-top:1px solid var(--border);fo
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </div>
+  <button class="mobile-toggle" aria-label="Toggle menu"><span></span></button>
 </nav>
 
 <div class="hero">
@@ -148,8 +162,8 @@ footer{text-align:center;padding:32px 48px;border-top:1px solid var(--border);fo
     <h1>Ameer<span class="line2">Mahmoud</span></h1>
     <p class="hero-desc">Flutter Developer & UI/UX Designer crafting high-performance mobile experiences with clean architecture and pixel-perfect design.</p>
     <div class="hero-cta">
-      <a href="mailto:amermahmoud2003@gmail.com" class="btn btn-primary">Get in Touch →</a>
-      <a href="https://github.com/Ameer-Mahmoud" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+      <a href="mailto:amermahmoud2003@gmail.com" class="btn btn-primary" aria-label="Email Ameer Mahmoud">Get in Touch →</a>
+      <a href="https://github.com/Ameer-Mahmoud" target="_blank" class="btn btn-ghost" aria-label="View GitHub Profile">GitHub ↗</a>
     </div>
   </div>
 </div>
@@ -194,37 +208,39 @@ footer{text-align:center;padding:32px 48px;border-top:1px solid var(--border);fo
       <div class="project-name">العب واكسب</div>
       <div class="project-desc">Gaming app with AdMob monetization — banners, interstitials, rewarded ads. Full solo build including UI, logo, Firebase, and 9 ad units.</div>
       <div class="project-tags"><span class="project-tag">Flutter</span><span class="project-tag">Firebase</span><span class="project-tag">AdMob</span></div>
-      <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.ameer.playandwin" target="_blank" class="project-link">Google Play ↗</a></div>
-      <div class="project-links"><a href="https://ameer-mahmoud.github.io/playandwin-privacy-policy/" target="_blank" class="project-link">Privacy Policy ↗</a></div>
-      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud/ameer-mahmoud.github.io/blob/main/app-ads.txt" target="_blank" class="project-link">app-ads ↗</a></div>
+      <div class="project-links">
+        <a href="https://play.google.com/store/apps/details?id=com.ameer.playandwin" target="_blank" class="project-link" aria-label="View Play and Win on Google Play">Google Play ↗</a>
+        <a href="https://ameer-mahmoud.github.io/playandwin-privacy-policy/" target="_blank" class="project-link" aria-label="View Play and Win Privacy Policy">Privacy Policy ↗</a>
+        <a href="https://github.com/Ameer-Mahmoud/ameer-mahmoud.github.io/blob/main/app-ads.txt" target="_blank" class="project-link" aria-label="View app-ads.txt for Play and Win">app-ads ↗</a>
+      </div>
     </div>
     <div class="project-card reveal d2">
       <div class="project-num">02</div>
       <div class="project-name">Qareeb App</div>
       <div class="project-desc">All-in-one Islamic app with Quran, Hadith, Radio, Prayer Times, and Tasbeeh. Real-time REST APIs with Provider state management.</div>
       <div class="project-tags"><span class="project-tag">Flutter</span><span class="project-tag">REST API</span><span class="project-tag">Provider</span></div>
-      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link">GitHub ↗</a></div>
+      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link" aria-label="View Qareeb App on GitHub">GitHub ↗</a></div>
     </div>
     <div class="project-card reveal d3">
       <div class="project-num">03</div>
       <div class="project-name">Evently App</div>
       <div class="project-desc">Real-time event management with Firebase Firestore, AR/EN localization, dark/light mode, event filtering, favorites, and Google Maps.</div>
       <div class="project-tags"><span class="project-tag">Flutter</span><span class="project-tag">Firebase</span><span class="project-tag">Google Maps</span><span class="project-tag">Cubit</span></div>
-      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link">GitHub ↗</a></div>
+      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link" aria-label="View Evently App on GitHub">GitHub ↗</a></div>
     </div>
     <div class="project-card reveal d4">
       <div class="project-num">04</div>
       <div class="project-name">News App</div>
       <div class="project-desc">Real-time news with pagination, MVVM + BLoC, category browsing, keyword search, and offline caching.</div>
       <div class="project-tags"><span class="project-tag">Flutter</span><span class="project-tag">BLoC</span><span class="project-tag">REST API</span><span class="project-tag">MVVM</span></div>
-      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link">GitHub ↗</a></div>
+      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link" aria-label="View News App on GitHub">GitHub ↗</a></div>
     </div>
     <div class="project-card reveal d5">
       <div class="project-num">05</div>
       <div class="project-name">Space App</div>
       <div class="project-desc">3D planet models with model_viewer_plus, smooth PageView navigation and screen-to-screen data passing.</div>
       <div class="project-tags"><span class="project-tag">Flutter</span><span class="project-tag">3D Models</span><span class="project-tag">Animations</span></div>
-      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link">GitHub ↗</a></div>
+      <div class="project-links"><a href="https://github.com/Ameer-Mahmoud" target="_blank" class="project-link" aria-label="View Space App on GitHub">GitHub ↗</a></div>
     </div>
     <div class="project-card reveal d6">
       <div class="project-num">06</div>
@@ -265,9 +281,9 @@ footer{text-align:center;padding:32px 48px;border-top:1px solid var(--border);fo
     <h2 class="contact-title">Let's Build Something.</h2>
     <p class="contact-sub">Open to freelance projects, collaborations, and full-time opportunities.</p>
     <div class="contact-links">
-      <a href="mailto:amermahmoud2003@gmail.com" class="contact-link">✉ Email</a>
-      <a href="https://github.com/Ameer-Mahmoud" target="_blank" class="contact-link">⌥ GitHub</a>
-      <a href="tel:+201282418764" class="contact-link">✆ +20 128 241 8764</a>
+      <a href="mailto:amermahmoud2003@gmail.com" class="contact-link" aria-label="Send an email to Ameer Mahmoud">✉ Email</a>
+      <a href="https://github.com/Ameer-Mahmoud" target="_blank" class="contact-link" aria-label="View Ameer Mahmoud's GitHub profile">⌥ GitHub</a>
+      <a href="tel:+201282418764" class="contact-link" aria-label="Call Ameer Mahmoud">✆ +20 128 241 8764</a>
     </div>
   </div>
 </section>
@@ -289,6 +305,10 @@ document.querySelectorAll('a,.btn,.contact-link').forEach(el=>{
 });
 const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const toggle=document.querySelector('.mobile-toggle'),navLinks=document.querySelector('.nav-links');
+toggle.addEventListener('click',()=>{toggle.classList.toggle('active');navLinks.classList.toggle('active');});
+navLinks.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{toggle.classList.remove('active');navLinks.classList.remove('active');});});
 </script>
 </body>
 </html>
