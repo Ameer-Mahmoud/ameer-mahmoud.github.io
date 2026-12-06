@@ -324,3 +324,4 @@ video.unrulymedia.com, 947824792, RESELLER
 xandr.com, 13799, RESELLER
 xandr.com, 7353, RESELLER
 vungle.com, 6b15c0f3a7e37d67ef9bc464, DIRECT, c107d686becd2d77
+bigo.sg,gqvxbc48tv,DIRECT
